@@ -1,1 +1,20 @@
-<p>article-home works!</p>
+<section class="articles-page">
+  <div class="top-bar">
+    <search class="searcher">
+      <form class="searcher" (submit)="$event.preventDefault()">
+        <input
+          class="searcher-input"
+          type="search"
+          name="fsrch"
+          id="fsrch"
+          placeholder="Hľadaj článok o filme, hercovi, udalosti atď."
+        />
+      </form>
+    </search>
+
+    <a class="create-btn" routerLink="/articles/new">+ Nový článok</a>
+  </div>
+  
+
+
+</section>

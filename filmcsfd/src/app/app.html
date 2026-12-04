@@ -1,8 +1,44 @@
-<main class="main">
-  
+<mat-toolbar class="toolbar">
+  <a class="brand" routerLink="/">
+    <mat-icon class="brand-icon">movie_filter</mat-icon>
+    <span class="brand-title">Klapka</span>
+  </a>
+
+  <nav class="nav-links">
+    <a mat-button >
+      <mat-icon>newspaper</mat-icon>
+      <span>Novinky</span>
+    </a>
+
+    <a mat-button >
+      <mat-icon>movie</mat-icon>
+      <span>Filmy</span>
+    </a>
+
+    <a mat-button >
+      <mat-icon>tv</mat-icon>
+      <span>Seriály</span>
+    </a>
+
+    <a mat-button >
+      <mat-icon>recent_actors</mat-icon>
+      <span>Herci</span>
+    </a>
+  </nav>
+
+  <a mat-button class="watchlist-btn" >
+    <mat-icon>bookmark</mat-icon>
+    <span>Watchlist</span>
+  </a>
+
+  <span class="spacer"></span>
+
+  <a mat-button class="watchlist-btn" >
+    <mat-icon>Account_Circle</mat-icon>
+    <span>Prihlasenie</span>
+  </a>
+</mat-toolbar>
+
+<main class="main-content">
+  <router-outlet />
 </main>
-
-
-
-
-<router-outlet />
