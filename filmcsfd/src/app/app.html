@@ -5,36 +5,36 @@
   </a>
 
   <nav class="nav-links">
-    <a mat-button >
+    <a mat-button routerLink="/articles" routerLinkActive="active-link">
       <mat-icon>newspaper</mat-icon>
       <span>Novinky</span>
     </a>
 
-    <a mat-button >
+    <a mat-button routerLink="/movies" routerLinkActive="active-link">
       <mat-icon>movie</mat-icon>
       <span>Filmy</span>
     </a>
 
-    <a mat-button >
+    <a mat-button routerLink="/series" routerLinkActive="active-link">
       <mat-icon>tv</mat-icon>
       <span>Seriály</span>
     </a>
 
-    <a mat-button >
+    <a mat-button routerLink="/actors" routerLinkActive="active-link">
       <mat-icon>recent_actors</mat-icon>
       <span>Herci</span>
     </a>
   </nav>
 
-  <a mat-button class="watchlist-btn" >
+  <a mat-button class="watchlist-btn" routerLink="/watchlist" routerLinkActive="active-link">
     <mat-icon>bookmark</mat-icon>
     <span>Watchlist</span>
   </a>
 
   <span class="spacer"></span>
 
-  <a mat-button class="watchlist-btn" >
-    <mat-icon>Account_Circle</mat-icon>
+  <a mat-button class="watchlist-btn" routerLink="/login" routerLinkActive="active-link">
+    <mat-icon>account_circle</mat-icon>
     <span>Prihlasenie</span>
   </a>
 </mat-toolbar>

@@ -54,7 +54,7 @@
   color: #ffffff;
 }
 
-/* Zvýraznenie aktívnej stránky (splní povinnú požiadavku routingu) */
+/*  */
 .toolbar a[mat-button].active-link {
   background-color: rgba(245, 158, 11, 0.18);
   color: #fbbf24;
@@ -70,3 +70,4 @@
 .spacer {
   flex: 1 1 auto;
 }
+
