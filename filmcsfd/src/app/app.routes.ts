@@ -1,8 +1,12 @@
 import { Routes } from '@angular/router';
 import { ArticleHome } from './articles/components/article-home/article-home';
+import { ArticleCreate } from './articles/components/article-create/article-create';
+import { ArticleDetail } from './articles/components/article-detail/article-detail';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'articles', pathMatch: 'full' },       
   { path: 'articles', component: ArticleHome, title: 'Home | Articles' },
-  //cez guard riesit watchlist
+  { path: 'articles-create', component: ArticleCreate, title: 'Home | Articles - Create' },
+  { path: 'articles/:id', component: ArticleDetail, title: 'Home | Articles - Detail' }
+  //cez guard riesit watchlist a vlastne aj pridavanei clankov
 ];

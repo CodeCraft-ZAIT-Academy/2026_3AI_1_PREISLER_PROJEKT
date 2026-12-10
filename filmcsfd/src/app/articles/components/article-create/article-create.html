@@ -1,0 +1,84 @@
+<section class="create-layout">
+  <!-- Ľavá strana: formulár -->
+  <form class="form-card" (ngSubmit)="onSubmit()">
+    <div class="form-header">
+      <h2>Vytvoriť článok</h2>
+    </div>
+
+    <label>
+      <span>Názov článku *</span>
+      <input
+        type="text"
+        name="title"
+        required
+        placeholder="Napr. Duna 2 - recenzie a dojmy"
+        [ngModel]="title()"
+        (ngModelChange)="title.set($event)"
+      />
+    </label>
+
+    <label>
+      <span>Téma / kategória</span>
+      <input
+        type="text"
+        name="theme"
+        placeholder="Napr. Sci-Fi / Filmy"
+        [ngModel]="theme()"
+        (ngModelChange)="theme.set($event)"
+      />
+    </label>
+
+    <div class="row-2">
+      <label>
+        <span>Autor</span>
+        <input
+          type="text"
+          name="author"
+          [ngModel]="author()"
+          (ngModelChange)="author.set($event)"
+        />
+      </label>
+
+      <label>
+        <span>Čas čítania (min)</span>
+        <input
+          type="number"
+          name="time"
+          min="1"
+          max="120"
+          [ngModel]="time()"
+          (ngModelChange)="time.set($event)"
+        />
+      </label>
+    </div>
+
+    <label>
+      <span>Cesta k obrázku</span>
+      <input
+        type="text"
+        name="pictures"
+        [ngModel]="pictures()"
+        (ngModelChange)="pictures.set($event)"
+      />
+    </label>
+
+    <label>
+      <span>Obsah clanku</span>
+      <input
+        type="text"
+        name="obsah"
+         placeholder="Napis nieco bo nazaplatim"
+        [ngModel]="obsah()"
+        (ngModelChange)="obsah.set($event)"
+      />
+    </label>
+
+    <div class="actions">
+      <button type="submit" class="save-btn" [disabled]="!title().trim()">
+        Uložiť do gridu
+      </button>
+      <a routerLink="/articles" class="cancel-link">Späť na články</a>
+    </div>
+  </form>
+
+</section>

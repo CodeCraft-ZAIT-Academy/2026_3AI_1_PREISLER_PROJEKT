@@ -5,5 +5,6 @@ export interface Articles {
     author: string;
     time: number;
     theme: string;
+    obsah:string;
 }
 //@req P2 – 1 z 2 interfacoch

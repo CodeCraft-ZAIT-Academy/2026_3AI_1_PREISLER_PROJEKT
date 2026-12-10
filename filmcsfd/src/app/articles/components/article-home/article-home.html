@@ -11,19 +11,19 @@
       </form>
     </search>
 
-    <a class="create-btn">+ Nový článok</a>
+    <a class="create-btn" routerLink="/articles-create" routerLinkActive="active">+ Nový článok</a>
   </div>
   
     <main class="articles">
     @for (article of firstartic(); track article.id) {
-      <div class="clanok" [routerLink]="['/articles', article.id]">
+      <a class="clanok" [routerLink]="['/articles', article.id]">
         <img [src]="article.pictures" [alt]="article.title" />
         <div class="clanok-body">
           <span class="theme">{{ article.theme }}</span>
           <h4>{{ article.title }}</h4>
           <p class="meta">{{ article.author }} · {{ article.time }} min</p>
         </div>
-      </div>
+      </a>
     } @empty {
       <p class="empty-state">Žiadne články sa nenašli.</p>
     }

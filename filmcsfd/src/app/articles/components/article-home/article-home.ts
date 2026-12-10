@@ -1,10 +1,11 @@
-import { Component,signal, computed } from '@angular/core';
+import { Component, signal, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatBadgeModule } from '@angular/material/badge';
 import { Articles } from '../../articles';
+import { ArticleStoreService } from '../../article-store.service';
 
 @Component({
   imports: [RouterLink, MatToolbarModule, MatIconModule, MatButtonModule, MatBadgeModule],
@@ -14,47 +15,14 @@ import { Articles } from '../../articles';
 })
 export class ArticleHome {
   searchQuery = signal('');
-
-  articles = signal<Articles[]>([
-    {
-      id: 1,
-      pictures: 'img/porad_booklet_25f4d5c72c010377982a05c267eb989c-960.jpg',
-      title: 'Duna jedna je prvá',
-      author: 'Redakcia Klapka',
-      time: 4,
-      theme: 'Sci-Fi / Filmy',
-    },
-    {
-      id: 2,
-      pictures: 'img/avengers-doomsday-cliffhanger.webp',
-      title: 'Uz len 2 tyzdne do Doomsday',
-      author: 'Redakcia Klapka',
-      time: 4,
-      theme: 'Sci-Fi / Filmy',
-    },
-    {
-      id: 3,
-      pictures: 'img/Duna2.jpg',
-      title: 'Duna dva je druha',
-      author: 'Redakcia Klapka',
-      time: 4.12 ,
-      theme: 'Sci-Fi / Filmy',
-    },
-    {
-      id: 4,
-      pictures: 'img/Duna3.webp',
-      title: 'Duna tri je na ceste ale doomsday je vypredane',
-      author: 'Redakcia Klapka',
-      time: 4,
-      theme: 'Sci-Fi / Filmy',
-    },
-  ]);
-
+  private readonly store = inject(ArticleStoreService);
   firstartic = computed(() => {
     const q = this.searchQuery().trim().toLowerCase();
-    if (!q) return this.articles();
+    const list = this.store.articles();
 
-    return this.articles().filter(
+    if (!q) return list;
+
+    return list.filter(
       (a) =>
         a.title.toLowerCase().includes(q) ||
         a.author.toLowerCase().includes(q) ||
