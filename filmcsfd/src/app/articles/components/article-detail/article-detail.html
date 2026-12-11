@@ -2,19 +2,35 @@
   <a routerLink="/articles" class="back-link">← Späť na články</a>
 
   @if (article(); as item) {
-    <article class="detail-card">
-      <img [src]="item.pictures" [alt]="item.title" class="detail-img" />
-      <div class="detail-content">
-        <span class="detail-theme">{{ item.theme }}</span>
-        <h1>{{ item.title }}</h1>
-        <p class="detail-meta">Autor: {{ item.author }} · Čas čítania: {{ item.time }} min</p>
-        <p class="detail-obsah">{{ item.obsah }}</p>
-      </div>
-    </article>
-  } @else {
-    <div class="not-found">
-      <h2>Článok sa nenašiel</h2>
-      <p>Možno bol zmazaný alebo neexistuje.</p>
+  <article class="detail-card">
+    <img [src]="item.pictures" [alt]="item.title" class="detail-img" />
+    <div class="detail-content">
+      <span class="detail-theme">{{ item.theme }}</span>
+      <h1>{{ item.title }}</h1>
+      <p class="detail-meta">Autor: {{ item.author }} · Čas čítania: {{ item.time }} min</p>
+      <p class="detail-obsah">{{ item.obsah }}</p>
     </div>
+  </article>
+  @if (!confirmDelete()) {
+  <button type="button" class="delete-btn" (click)="askDelete()">
+    Odstrániť
+  </button>
+  } @else {
+  <div class="delete-confirm">
+    <span>Naozaj chceš natrvalo odstrániť článok „{{ item.title }}“?</span>
+    <button type="button" class="confirm-yes-btn" (click)="deleteCurrentArticle(item.id)">
+      Áno, odstrániť
+    </button>
+    <button type="button" class="confirm-no-btn" (click)="cancelDelete()">
+      Zrušiť
+    </button>
+  </div>
   }
+  } @else {
+  <div class="not-found">
+    <h2>Článok sa nenašiel</h2>
+    <p>Možno bol zmazaný alebo neexistuje.</p>
+  </div>
+  }
+
 </section>

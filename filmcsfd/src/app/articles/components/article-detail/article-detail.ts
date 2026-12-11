@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { Articles } from '../../articles'; 
 import { ArticleStoreService } from '../../article-store.service';
@@ -15,6 +15,7 @@ import { ArticleStoreService } from '../../article-store.service';
 export class ArticleDetail {
   private readonly route = inject(ActivatedRoute);
   private readonly store = inject(ArticleStoreService);
+private readonly router = inject(Router);
 
   private readonly articleId = toSignal(
     this.route.paramMap.pipe(map((params) => Number(params.get('id')))),
@@ -56,5 +57,20 @@ export class ArticleDetail {
 
     this.isEditing.set(false);
     this.draft.set(null);
+  }
+
+  confirmDelete = signal(false);
+
+  askDelete(): void {
+    this.confirmDelete.set(true);
+  }
+
+  cancelDelete(): void {
+    this.confirmDelete.set(false);
+  }
+
+  deleteCurrentArticle(id: number): void {
+    this.store.deleteArticle(id);
+    this.router.navigate(['/articles']);
   }
 };

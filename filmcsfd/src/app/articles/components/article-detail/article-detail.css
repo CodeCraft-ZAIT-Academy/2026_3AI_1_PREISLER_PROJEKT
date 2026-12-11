@@ -180,3 +180,35 @@
 .edit-actions button[type="button"]:hover {
   background-color: #e2e8f0;
 }
+
+.delete-btn{
+  margin-top: 25px;
+  width: 250px;
+  height: 50px;
+  border-radius: 25px ;
+  background-color: red;
+  color: #e2e8f0;
+  border: none;
+}
+
+.confirm-yes-btn{
+  margin-top: 25px;
+  width: 200px;
+  height: 50px;
+  border-radius: 25px ;
+  background-color: rgb(4, 128, 21);
+  margin-left: 25px;
+  color: #e2e8f0;
+  border: none;
+}
+
+.confirm-no-btn{
+  margin-top: 25px;
+  width: 200px;
+  height: 50px;
+  border-radius: 25px ;
+  background-color: rgb(255, 0, 0);
+  margin-left: 25px;
+  color: #e2e8f0;
+  border: none;
+}

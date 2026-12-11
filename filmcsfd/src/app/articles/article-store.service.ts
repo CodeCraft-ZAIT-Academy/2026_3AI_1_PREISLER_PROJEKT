@@ -61,4 +61,10 @@ export class ArticleStoreService {
       current.map((article) => (article.id === updated.id ? { ...updated } : article))
     );
   }
+
+  deleteArticle(id: number): void {
+    this._articles.update((current) =>
+      current.filter((article) => article.id !== id)
+    );
+  }
 }
