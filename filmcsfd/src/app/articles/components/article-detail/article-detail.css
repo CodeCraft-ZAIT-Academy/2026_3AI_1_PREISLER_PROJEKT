@@ -189,6 +189,7 @@
   background-color: red;
   color: #e2e8f0;
   border: none;
+  cursor: pointer;
 }
 
 .confirm-yes-btn{
@@ -200,6 +201,7 @@
   margin-left: 25px;
   color: #e2e8f0;
   border: none;
+  cursor: pointer;
 }
 
 .confirm-no-btn{
@@ -211,4 +213,5 @@
   margin-left: 25px;
   color: #e2e8f0;
   border: none;
+  cursor: pointer;
 }

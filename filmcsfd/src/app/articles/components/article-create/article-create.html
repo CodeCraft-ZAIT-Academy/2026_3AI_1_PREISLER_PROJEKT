@@ -63,13 +63,14 @@
 
     <label>
       <span>Obsah clanku</span>
-      <input
-        type="text"
+      <textarea class="obsahik" 
+        required
         name="obsah"
-         placeholder="Napis nieco bo nazaplatim"
+        rows="5"
+        placeholder="Napis nieco bo nazaplatim"
         [ngModel]="obsah()"
         (ngModelChange)="obsah.set($event)"
-      />
+      ></textarea>
     </label>
 
     <div class="actions">
