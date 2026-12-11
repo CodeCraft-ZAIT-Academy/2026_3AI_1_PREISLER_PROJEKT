@@ -1,12 +1,14 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { ArticleStoreService } from '../../article-store.service'; 
+import { Articles } from '../../articles'; 
+import { ArticleStoreService } from '../../article-store.service';
 
 @Component({
   selector: 'app-article-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, FormsModule],
   templateUrl: './article-detail.html',
   styleUrl: './article-detail.css',
 })
@@ -23,4 +25,36 @@ export class ArticleDetail {
     const id = this.articleId();
     return this.store.articles().find((a) => a.id === id) ?? null;
   });
-}
+
+  isEditing = signal(false);
+  draft = signal<Articles | null>(null);
+
+  startEdit(): void {
+    const current = this.article();
+    if (!current) return;
+
+    this.draft.set({ ...current });
+    this.isEditing.set(true);
+  }
+
+  cancelEdit(): void {
+    this.isEditing.set(false);
+    this.draft.set(null);
+  }
+
+  saveEdit(): void {
+    const edited = this.draft();
+    if (!edited) return;
+
+    this.store.updateArticle({
+      ...edited,
+      title: edited.title.trim(),
+      author: edited.author.trim(),
+      theme: edited.theme.trim(),
+      time: Number(edited.time) || 1,
+    });
+
+    this.isEditing.set(false);
+    this.draft.set(null);
+  }
+};

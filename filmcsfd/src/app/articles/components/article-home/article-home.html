@@ -2,30 +2,30 @@
   <div class="top-bar">
     <search class="searcher">
       <form class="searcher">
-        <input
-          class="searcher-input"
-          type="search"
-          name="fsrch"
-          id="fsrch" placeholder="Hľadaj článok o filme, hercovi, udalosti atď."
-        />
+        <input class="searcher-input" type="search" name="fsrch" id="fsrch"
+          placeholder="Hľadaj článok o filme, hercovi, udalosti atď." [value]="searchQuery()"
+          (input)="onSearch($event)" />
       </form>
     </search>
 
     <a class="create-btn" routerLink="/articles-create" routerLinkActive="active">+ Nový článok</a>
   </div>
-  
-    <main class="articles">
+
+  <main class="articles">
     @for (article of firstartic(); track article.id) {
-      <a class="clanok" [routerLink]="['/articles', article.id]">
-        <img [src]="article.pictures" [alt]="article.title" />
-        <div class="clanok-body">
-          <span class="theme">{{ article.theme }}</span>
-          <h4>{{ article.title }}</h4>
-          <p class="meta">{{ article.author }} · {{ article.time }} min</p>
-        </div>
+    <a class="clanok" [routerLink]="['/articles', article.id]" [queryParams]="{ edit: 'true' }">
+      <img [src]="article.pictures" [alt]="article.title" />
+      <div class="clanok-body">
+        <span class="theme">{{ article.theme }}</span>
+        <h4>{{ article.title }}</h4>
+        <p class="meta">{{ article.author }} · {{ article.time }} min</p>
+      </div>
+      <a class="edit-btn" routerLink="/articles-create" [queryParams]="{ editId: article.id }">
+        Upraviť
       </a>
+    </a>
     } @empty {
-      <p class="empty-state">Žiadne články sa nenašli.</p>
+    <p class="empty-state">Žiadne články sa nenašli.</p>
     }
   </main>
 

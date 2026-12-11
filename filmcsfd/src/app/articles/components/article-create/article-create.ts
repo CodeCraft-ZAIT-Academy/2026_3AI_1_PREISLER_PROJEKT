@@ -1,7 +1,8 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { Articles } from '../../articles';
+import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
 import { ArticleStoreService } from '../../article-store.service';
 
 @Component({
@@ -13,19 +14,52 @@ import { ArticleStoreService } from '../../article-store.service';
 export class ArticleCreate {
   private readonly store = inject(ArticleStoreService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
+  private readonly editId = toSignal(
+    this.route.queryParamMap.pipe(
+      map((params: ParamMap) => {
+        const raw = params.get('editId');
+        return raw ? Number(raw) : null;
+      })
+    ),
+    { initialValue: null }
+  );
+
+  readonly editingArticle = computed(() => {
+    const id = this.editId();
+    if (id === null || Number.isNaN(id)) return null;
+    return this.store.articles().find((a) => a.id === id) ?? null;
+  });
+
+  readonly isEditMode = computed(() => this.editingArticle() !== null);
 
   title = signal('');
   author = signal('Redakcia Klapka');
   theme = signal('Filmy');
   time = signal<number>(3);
   pictures = signal('img/porad_booklet_25f4d5c72c010377982a05c267eb989c-960.jpg');
-  obsah = signal("");
+  obsah = signal('');
+
+  constructor() {
+    effect(() => {
+      const existing = this.editingArticle();
+      if (existing) {
+        this.title.set(existing.title);
+        this.author.set(existing.author);
+        this.theme.set(existing.theme);
+        this.time.set(existing.time);
+        this.pictures.set(existing.pictures);
+        this.obsah.set(existing.obsah);
+      }
+    });
+  }
 
   onSubmit(): void {
     const cleanTitle = this.title().trim();
     if (!cleanTitle) return;
 
-    this.store.addArticle({
+    const payload = {
       title: cleanTitle,
       author: this.author().trim() || 'Redakcia Klapka',
       theme: this.theme().trim() || 'Filmy',
@@ -33,9 +67,19 @@ export class ArticleCreate {
       pictures:
         this.pictures().trim() ||
         'img/porad_booklet_25f4d5c72c010377982a05c267eb989c-960.jpg',
-        obsah: this.obsah().trim() || 'Error ID10T',
-    });
+      obsah: this.obsah().trim() || 'Error ID10T',
+    };
 
-    this.router.navigate(['/articles']);
+    const existing = this.editingArticle();
+    if (existing) {
+      this.store.updateArticle({
+        id: existing.id,
+        ...payload,
+      });
+      this.router.navigate(['/articles', existing.id]);
+    } else {
+      this.store.addArticle(payload);
+      this.router.navigate(['/articles']);
+    }
   }
 }

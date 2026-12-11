@@ -52,7 +52,13 @@ export class ArticleStoreService {
 
     this._articles.update((current) => [
       { ...newArticle, id: nextId },
-      ...current,
+      ...current
     ]);
+  }
+
+  updateArticle(updated: Articles): void {
+    this._articles.update((current) =>
+      current.map((article) => (article.id === updated.id ? { ...updated } : article))
+    );
   }
 }

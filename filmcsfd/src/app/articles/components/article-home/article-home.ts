@@ -6,9 +6,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatBadgeModule } from '@angular/material/badge';
 import { Articles } from '../../articles';
 import { ArticleStoreService } from '../../article-store.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [RouterLink, MatToolbarModule, MatIconModule, MatButtonModule, MatBadgeModule],
+  imports: [RouterLink, MatToolbarModule, MatIconModule, MatButtonModule, MatBadgeModule,FormsModule],
   selector: 'app-article-home',
   styleUrl: './article-home.css',
   templateUrl: './article-home.html',
@@ -16,6 +17,12 @@ import { ArticleStoreService } from '../../article-store.service';
 export class ArticleHome {
   searchQuery = signal('');
   private readonly store = inject(ArticleStoreService);
+  articles = this.store.articles;
+  latestArticles = computed(() => this.store.articles().slice(0, 3));
+
+  editingArticleId = signal<number | null>(null);
+  draft = signal<Articles | null>(null)
+
   firstartic = computed(() => {
     const q = this.searchQuery().trim().toLowerCase();
     const list = this.store.articles();
@@ -24,9 +31,7 @@ export class ArticleHome {
 
     return list.filter(
       (a) =>
-        a.title.toLowerCase().includes(q) ||
-        a.author.toLowerCase().includes(q) ||
-        a.theme.toLowerCase().includes(q)
+        a.title.toLowerCase().includes(q) 
     );
   });
 
@@ -34,7 +39,37 @@ export class ArticleHome {
     const input = event.target as HTMLInputElement;
     this.searchQuery.set(input.value);
   }
+
+  startEdit(item: Articles, event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.editingArticleId.set(item.id);
+    this.draft.set({ ...item });
+  }
+
+  cancelEdit(): void {
+    this.editingArticleId.set(null);
+    this.draft.set(null);
+  }
+
+  saveEdit(): void {
+    const edited = this.draft();
+    if (!edited) return;
+
+    this.store.updateArticle({
+      ...edited,
+      title: edited.title.trim(),
+      author: edited.author.trim(),
+      theme: edited.theme.trim(),
+      time: Number(edited.time) || 1,
+    });
+
+    this.editingArticleId.set(null);
+    this.draft.set(null);
+  }
 }
+
 
 
 
