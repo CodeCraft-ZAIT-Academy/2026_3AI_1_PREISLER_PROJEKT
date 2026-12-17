@@ -1,0 +1,7 @@
+@for (movie of movies()?.results ?? []; track movie.id) {
+<div class="movie-card">
+    <img [src]="tmdb.getPosterUrl(movie.poster_path)" [alt]="movie.title" />
+    <h3>{{ movie.title }}</h3>
+    <p>{{ movie.release_date }}</p>
+</div>
+}
