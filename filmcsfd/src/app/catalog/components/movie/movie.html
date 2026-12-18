@@ -1,8 +1,17 @@
-<p class = "asdasdasd"  ></p>
-@for (movie of movies()?.results ?? []; track movie.id) {
-<div class="movie-card">
-    <img [src]="tmdb.getPosterUrl(movie.poster_path)" [alt]="movie.title" />
-    <h3>{{ movie.title }}</h3>
-    <p>{{ movie.release_date }}</p>
-</div>
-}
+<p class="asdasdasd"></p>
+<a class="moviecard">
+    @for (movie of movies()?.results ?? []; track movie.id) {
+        <div class="movie-card">
+            <img [src]="tmdb.getPosterUrl(movie.poster_path, 'w185')" [alt]="movie.title" />
+            <div class="movie-info">
+                <div class="movie-header">
+                    <h3>{{ movie.title }}</h3>
+                    <span class="release-date">{{ movie.release_date }}</span>
+                </div>
+                @if (movie.overview) {
+                    <p class="overview">{{ movie.overview }}</p>
+                }
+            </div>
+        </div>
+    }
+</a>
