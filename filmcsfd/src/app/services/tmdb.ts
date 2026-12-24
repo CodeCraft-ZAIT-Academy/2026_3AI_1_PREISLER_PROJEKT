@@ -51,7 +51,7 @@ export class TmdbService {
         });
     }
 
-    getPopularMovies(language = 'sk-SK', page = 1): Observable<TmdbPagedResponse<TmdbMovie>> {
+    getPopularMovies(language = 'en-US', page = 1): Observable<TmdbPagedResponse<TmdbMovie>> {
         const params = new HttpParams()
             .set('language', language)
             .set('page', page);
@@ -62,7 +62,7 @@ export class TmdbService {
         );
     }
 
-    getTvShowDetail(id: number, language = 'sk-SK'): Observable<TmdbTvShowDetail> {
+    getTvShowDetail(id: number, language = 'en-US'): Observable<TmdbTvShowDetail> {
         const params = new HttpParams().set('language', language);
 
         return this.http.get<TmdbTvShowDetail>(
@@ -71,7 +71,7 @@ export class TmdbService {
         );
     }
 
-    getPopularTvShows(language = 'sk-SK', page = 1): Observable<TmdbPagedResponse<TmdbTvShow>> {
+    getPopularTvShows(language = 'en-US', page = 1): Observable<TmdbPagedResponse<TmdbTvShow>> {
         const params = new HttpParams()
             .set('language', language)
             .set('page', page);
@@ -90,7 +90,7 @@ export class TmdbService {
         page?: number;
     }): Observable<TmdbPagedResponse<TmdbMovie>> {
         let params = new HttpParams()
-            .set('language', options.language ?? 'sk-SK')
+            .set('language', options.language ?? 'en-US')
             .set('page', options.page ?? 1);
 
         if (options.genreId) {

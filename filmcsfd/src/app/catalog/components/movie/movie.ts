@@ -10,5 +10,5 @@ import { TmdbService } from '../../../services/tmdb';
 })
 export class Movie {
   readonly tmdb = inject(TmdbService);
-  readonly movies = toSignal(this.tmdb.getPopularMovies('sk-SK', 1));
+  readonly movies = toSignal(this.tmdb.getPopularMovies('en-US', 1));
 }
