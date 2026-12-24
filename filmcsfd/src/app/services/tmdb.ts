@@ -7,7 +7,6 @@ export interface TmdbMovie {
     title: string;
     overview: string;
     poster_path: string | null;
-    credits: string;
     release_date: string;
     vote_average: number;
 }
@@ -30,6 +29,28 @@ export interface TmdbTvShowDetail extends TmdbTvShow {
     last_air_date?: string | null;
     genres?: number[];
     episode_run_time?: number[];
+}
+
+export interface TmdbCastMember {
+    id: number;
+    name: string;
+    character: string;
+    profile_path: string | null;
+    order: number;
+}
+
+export interface TmdbCrewMember {
+    id: number;
+    name: string;
+    job: string;
+    department: string;
+    profile_path: string | null;
+}
+
+export interface TmdbCreditsResponse {
+    id: number;
+    cast: TmdbCastMember[];
+    crew: TmdbCrewMember[];
 }
 
 export interface TmdbPagedResponse<T> {
@@ -62,11 +83,31 @@ export class TmdbService {
         );
     }
 
+    // @req P22 – HTTP požiadavka na obsadenie a štáb filmu
+    getMovieCredits(id: number, language = 'en-US'): Observable<TmdbCreditsResponse> {
+        const params = new HttpParams().set('language', language);
+
+        return this.http.get<TmdbCreditsResponse>(
+            `${this.baseUrl}/movie/${id}/credits`,
+            { headers: this.headers, params }
+        );
+    }
+
     getTvShowDetail(id: number, language = 'en-US'): Observable<TmdbTvShowDetail> {
         const params = new HttpParams().set('language', language);
 
         return this.http.get<TmdbTvShowDetail>(
             `${this.baseUrl}/tv/${id}`,
+            { headers: this.headers, params }
+        );
+    }
+
+    // @req P22 – HTTP požiadavka na obsadenie a štáb seriálu
+    getTvShowCredits(id: number, language = 'en-US'): Observable<TmdbCreditsResponse> {
+        const params = new HttpParams().set('language', language);
+
+        return this.http.get<TmdbCreditsResponse>(
+            `${this.baseUrl}/tv/${id}/credits`,
             { headers: this.headers, params }
         );
     }
@@ -112,5 +153,22 @@ export class TmdbService {
             return 'assets/no-poster.png';
         }
         return `https://image.tmdb.org/t/p/${size}${posterPath}`;
+    }
+
+    searchMovies(
+        query: string,
+        language = 'en-US',
+        page = 1
+    ): Observable<TmdbPagedResponse<TmdbMovie>> {
+        const params = new HttpParams()
+            .set('query', query)
+            .set('language', language)
+            .set('page', page)
+            .set('include_adult', 'false');
+
+        return this.http.get<TmdbPagedResponse<TmdbMovie>>(
+            `${this.baseUrl}/search/movie`,
+            { headers: this.headers, params }
+        );
     }
 }

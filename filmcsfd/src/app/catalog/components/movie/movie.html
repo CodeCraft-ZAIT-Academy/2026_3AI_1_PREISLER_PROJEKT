@@ -1,17 +1,33 @@
 <p class="asdasdasd"></p>
-<a class="moviecard">
-    @for (movie of movies()?.results ?? []; track movie.id) {
-    <div class="movie-card">
-        <img [src]="tmdb.getPosterUrl(movie.poster_path, 'w185')" [alt]="movie.title" />
-        <div class="movie-info">
-            <div class="movie-header">
-                <h3>{{ movie.title }}</h3>
-                <span class="release-date">{{ movie.release_date }}</span>
-            </div>
 
-            <p class="overview">{{ movie.overview }}</p>
+<search class="searcher">
+  <form class="searcher" (submit)="$event.preventDefault()">
+    <input
+      class="searcher-input"
+      type="search"
+      name="fsrch"
+      id="fsrch"
+      placeholder="Hľadaj článok o filme, hercovi, udalosti atď."
+      [value]="searchQuery()"
+      (input)="onSearch($event)"
+    />
+  </form>
+</search>
 
+<div class="moviecard">
+  @for (movie of displayedMovies(); track movie.id) {
+    <!-- @req P19 – navigácia na detail filmu cez RouterLink -->
+    <div class="movie-card" [routerLink]="['/movie', movie.id]">
+      <img [src]="tmdb.getPosterUrl(movie.poster_path, 'w185')" [alt]="movie.title" />
+      <div class="movie-info">
+        <div class="movie-header">
+          <h3>{{ movie.title }}</h3>
+          <span class="release-date">{{ movie.release_date }}</span>
         </div>
+        <p class="overview">{{ movie.overview || 'Popis nie je k dispozícii.' }}</p>
+      </div>
     </div>
-    }
-</a>
+  } @empty {
+    <p>Žiadne filmy sa nenašli.</p>
+  }
+</div>
