@@ -61,6 +61,21 @@ export interface TmdbPagedResponse<T> {
     total_results: number;
 }
 
+export interface TmdbPerson {
+    id: number;
+    name: string;
+    profile_path: string | null;
+    known_for_department?: string;
+    popularity?: number;
+}
+
+export interface TmdbPersonDetail extends TmdbPerson {
+    biography: string;
+    birthday: string | null;
+    deathday: string | null;
+    place_of_birth: string | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class TmdbService {
     private readonly http = inject(HttpClient);
@@ -196,6 +211,42 @@ export class TmdbService {
 
         return this.http.get<TmdbPagedResponse<TmdbTvShow>>(
             `${this.baseUrl}/search/tv`,
+            { headers: this.headers, params }
+        );
+    }
+
+    getPopularPeople(language = 'en-US', page = 1): Observable<TmdbPagedResponse<TmdbPerson>> {
+        const params = new HttpParams()
+            .set('language', language)
+            .set('page', page);
+
+        return this.http.get<TmdbPagedResponse<TmdbPerson>>(
+            `${this.baseUrl}/person/popular`,
+            { headers: this.headers, params }
+        );
+    }
+
+    getPersonDetail(id: number, language = 'en-US'): Observable<TmdbPersonDetail> {
+        const params = new HttpParams().set('language', language);
+
+        return this.http.get<TmdbPersonDetail>(
+            `${this.baseUrl}/person/${id}`,
+            { headers: this.headers, params }
+        );
+    }
+    searchPeople(
+        query: string,
+        language = 'en-US',
+        page = 1
+    ): Observable<TmdbPagedResponse<TmdbPerson>> {
+        const params = new HttpParams()
+            .set('query', query)
+            .set('language', language)
+            .set('page', page)
+            .set('include_adult', 'false');
+
+        return this.http.get<TmdbPagedResponse<TmdbPerson>>(
+            `${this.baseUrl}/search/person`,
             { headers: this.headers, params }
         );
     }

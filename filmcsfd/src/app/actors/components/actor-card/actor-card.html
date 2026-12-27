@@ -1,0 +1,25 @@
+<p class = "asdasdasd"  ></p>
+
+<a class="actor-card-link" [routerLink]="['/actor', actor().id]">
+  <mat-card class="actor-card">
+    <div class="photo-wrap">
+      @if (photoUrl(); as photo) {
+        <img class="photo" [src]="photo" [alt]="actor().name" loading="lazy" />
+      } @else {
+        <div class="placeholder" aria-hidden="true">
+          <mat-icon>person</mat-icon>
+        </div>
+      }
+    </div>
+
+    <div class="body">
+      <div class="name">{{ actor().name }}</div>
+
+      @if (actor().character; as role) {
+        <div class="role">{{ role }}</div>
+      } @else if (actor().known_for_department; as dept) {
+        <div class="role">{{ dept }}</div>
+      }
+    </div>
+  </mat-card>
+</a>

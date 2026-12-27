@@ -1,0 +1,24 @@
+<section class="actors-page">
+    <h1>Herci</h1>
+    <search class="searcher">
+        <form class="searcher" (submit)="$event.preventDefault()">
+            <input class="searcher-input" type="search" name="fsrch" id="fsrch"
+                placeholder="Hľadaj článok o filme, hercovi, udalosti atď." [value]="searchQuery()"
+                (input)="onSearch($event)" />
+        </form>
+    </search>
+    
+    @if (loading()) {
+    <p>Načítavam hercov...</p>
+    } @else if (error(); as err) {
+    <p class="error">{{ err }}</p>
+    } @else {
+    <div class="actors-grid">
+        @for (actor of actors(); track actor.id) {
+        <app-actor-card [actor]="actor" />
+        } @empty {
+        <p>Žiadni herci sa nenašli.</p>
+        }
+    </div>
+    }
+</section>

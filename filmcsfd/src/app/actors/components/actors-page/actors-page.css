@@ -1,0 +1,33 @@
+.actors-page {
+  max-width: 1140px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.actors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.searcher {
+  flex: 1 1 320px;
+}
+
+.searcher-input {
+    margin-top: 50px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searcher-input:focus {
+  border-color: #1f3a5f;
+  box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.15);
+}
