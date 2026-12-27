@@ -29,6 +29,7 @@ export interface TmdbTvShowDetail extends TmdbTvShow {
     last_air_date?: string | null;
     genres?: number[];
     episode_run_time?: number[];
+    created_by?: { id: number; name: string; profile_path: string | null }[];
 }
 
 export interface TmdbCastMember {
@@ -168,6 +169,23 @@ export class TmdbService {
 
         return this.http.get<TmdbPagedResponse<TmdbMovie>>(
             `${this.baseUrl}/search/movie`,
+            { headers: this.headers, params }
+        );
+    }
+
+    searchTvShows(
+        query: string,
+        language = 'en-US',
+        page = 1
+    ): Observable<TmdbPagedResponse<TmdbTvShow>> {
+        const params = new HttpParams()
+            .set('query', query)
+            .set('language', language)
+            .set('page', page)
+            .set('include_adult', 'false');
+
+        return this.http.get<TmdbPagedResponse<TmdbTvShow>>(
+            `${this.baseUrl}/search/tv`,
             { headers: this.headers, params }
         );
     }

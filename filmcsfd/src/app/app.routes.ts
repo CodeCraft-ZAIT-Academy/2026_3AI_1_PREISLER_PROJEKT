@@ -8,15 +8,15 @@ import { Series } from './catalog/components/series/series';
 import { NotFound } from './shared/components/not-found/not-found';
 
 export const routes: Routes = [
-  // @req P18 – presmerovanie z prázdnej cesty a titulky stránok
+ // @req P18, P20 – parameter :id v URL pre detail filmu
   { path: '', redirectTo: 'articles', pathMatch: 'full' },       
   { path: 'articles', component: ArticleHome, title: 'Home | Articles' },
   { path: 'articles-create', component: ArticleCreate, title: 'Home | Articles - Create' },
   { path: 'articles/:id', component: ArticleDetail, title: 'Home | Articles - Detail' },
   { path: 'movie', component: Movie, title: 'Movies' },
-  // @req P18, P20 – parameter :id v URL pre detail filmu
   { path: 'movie/:id', component: Karts, title: 'Movies - Detail' },
   { path: 'series', component: Series, title: 'Series' },
+  { path: 'series/:id', component: Karts, title: 'Series - Detail' },
   { path: '**', component: NotFound, title: 'Stránka sa nenašla' }
   //cez guard riesit watchlist a vlastne aj pridavanei clankov
 ];
