@@ -94,6 +94,16 @@ export class TmdbService {
         );
     }
 
+    getMovieDetail(id: number, language = 'en-US'): Observable<TmdbMovie> {
+        const params = new HttpParams().set('language', language);
+
+        return this.http.get<TmdbMovie>(
+            `${this.baseUrl}/movie/${id}`,
+            { headers: this.headers, params }
+        );
+    }
+
+
     getTvShowDetail(id: number, language = 'en-US'): Observable<TmdbTvShowDetail> {
         const params = new HttpParams().set('language', language);
 

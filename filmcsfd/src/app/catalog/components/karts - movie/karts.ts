@@ -7,10 +7,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { distinctUntilChanged, map } from 'rxjs';
 import { TmdbCreditsResponse, TmdbService } from '../../../services/tmdb';
+import { TmdbMovie, TmdbTvShowDetail } from '../../../services/tmdb';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-karts',
-  imports: [DecimalPipe, RouterLink, MatButtonModule, MatIconModule, MatCardModule],
+  imports: [DecimalPipe, RouterLink, MatButtonModule, MatIconModule, MatCardModule,],
   templateUrl: './karts.html',
   styleUrl: './karts.css',
 })
@@ -18,7 +20,20 @@ export class Karts implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly tmdb = inject(TmdbService);
   private readonly destroyRef = inject(DestroyRef);
+  readonly tvDetail = signal<TmdbTvShowDetail | null>(null);
+  readonly movieDetail = signal<TmdbMovie | null>(null);
+
+
   readonly topCast = computed(() => this.credits()?.cast.slice(0, 12) ?? []);
+
+  readonly posterUrl = computed(() => {
+    if (this.isSeries()) {
+      return this.tmdb.getPosterUrl(this.tvDetail()?.poster_path ?? null, 'w342');
+    }
+    return this.tmdb.getPosterUrl(this.movieDetail()?.poster_path ?? null, 'w342');
+  });
+
+
   // @req P17 – odvodený signál pre režiséra z poľa crew
 
   readonly Director = computed(() => {
@@ -84,8 +99,52 @@ export class Karts implements OnInit {
             this.loading.set(false);
           },
         });
-      });
+        if (tvMode) {
+          this.movieDetail.set(null);
+
+          forkJoin({
+            credits: this.tmdb.getTvShowCredits(id),
+            detail: this.tmdb.getTvShowDetail(id),
+          })
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe({
+              next: ({ credits, detail }) => {
+                this.credits.set(credits);
+                this.tvDetail.set(detail);
+                this.loading.set(false);
+              },
+              error: () => {
+                this.credits.set(null);
+                this.tvDetail.set(null);
+                this.error.set('Nepodarilo sa načítať údaje o seriáli.');
+                this.loading.set(false);
+              },
+            });
+        } else {
+          this.tvDetail.set(null);
+
+          forkJoin({
+            credits: this.tmdb.getMovieCredits(id),
+            detail: this.tmdb.getMovieDetail(id),
+          })
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe({
+              next: ({ credits, detail }) => {
+                this.credits.set(credits);
+                this.movieDetail.set(detail);
+                this.loading.set(false);
+              },
+              error: () => {
+                this.credits.set(null);
+                this.movieDetail.set(null);
+                this.error.set('Nepodarilo sa načítať údaje o filme.');
+                this.loading.set(false);
+              },
+            });
+        };
+      }
+
+
+      )
   }
 }
-
-

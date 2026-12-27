@@ -1,3 +1,186 @@
 .asdasdasd {
      margin-top: 90px;
 }
+
+.csfd-page {
+  max-width: 980px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #222;
+}
+
+.csfd-card,
+.csfd-section {
+  background: #f4f4f4;
+  border: 1px solid #e2e2e2;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  padding: 18px;
+}
+
+.csfd-hero {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.poster-img {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #181818;
+}
+
+.type-badge {
+  color: #666;
+  font-size: 1rem;
+}
+
+.meta-line {
+  margin: 6px 0 14px;
+  font-size: 0.92rem;
+  color: #444;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rating {
+  font-weight: 600;
+  color: #b71c1c;
+}
+
+.credits-list {
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.94rem;
+}
+
+.credit-row {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  gap: 8px;
+}
+
+.credit-row dt {
+  color: #555;
+  font-weight: 500;
+}
+
+.credit-row dd {
+  margin: 0;
+}
+
+.accent-link {
+  color: #c62828;
+  font-weight: 500;
+}
+
+.overview {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+.actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions-bar button,
+.actions-bar a {
+  background: #fff;
+  border-color: #d5d5d5;
+  color: #222;
+  font-size: 0.85rem;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #181818;
+}
+
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.cast-item {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 5px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cast-name {
+  font-weight: 600;
+  color: #c62828;
+  font-size: 0.9rem;
+}
+
+.cast-role {
+  font-size: 0.82rem;
+  color: #666;
+}
+
+.state-box {
+  max-width: 980px;
+  margin: 20px auto;
+  padding: 16px;
+  border-radius: 6px;
+  background: #f4f4f4;
+  border: 1px solid #e2e2e2;
+}
+
+.state-box.error {
+  color: #b71c1c;
+  border-color: #ef9a9a;
+  background: #ffebee;
+}
+
+.muted {
+  color: #666;
+}
+
+@media (max-width: 700px) {
+  .csfd-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-col {
+    max-width: 220px;
+  }
+
+  .credit-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

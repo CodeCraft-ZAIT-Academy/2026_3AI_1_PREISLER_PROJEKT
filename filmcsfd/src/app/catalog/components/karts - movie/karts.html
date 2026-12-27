@@ -1,26 +1,119 @@
 <p class="asdasdasd"></p>
 <!-- @req P8, P23 – @if/@else a stavy načítavania/chyby -->
 @if (loading()) {
-<p>Načítavam podrobnosti...</p>
+  <div class="state-box">Načítavam podrobnosti...</div>
 } @else if (error(); as err) {
-<p class="error">{{ err }}</p>
+  <div class="state-box error">{{ err }}</div>
 } @else if (credits()) {
-<mat-card class="detail-card">
-    <mat-card-header>
-        @if (Director(); as dir) {
-        <p>Režisér: {{ dir.name }}</p>
-        } @else {
-        <p>Režisér: Neuvedené</p>
-        }
-    </mat-card-header>
+  <section class="csfd-page">
+    <mat-card class="csfd-card">
+      <div class="csfd-hero">
+        <div class="poster-col">
+          @if (posterUrl(); as post) {
+            <img class="poster-img" [src]="post" alt="Plagát" />
+          }
+        </div>
 
-    <mat-card-content>
-        <h3>Hlavné obsadenie</h3>
-        @for (actor of topCast(); track actor.id) {
-        <p>{{ actor.name }} – <span>{{ actor.character }}</span></p>
-        } @empty {
-        <p>Obsadenie nie je k dispozícii.</p>
-        }
-    </mat-card-content>
-</mat-card>
+        <div class="info-col">
+          <div class="title-row">
+            <h1 class="title">
+              {{ isSeries() ? (tvDetail()?.name ?? 'Seriál') : (movieDetail()?.title ?? 'Film') }}
+            </h1>
+            <span class="type-badge">
+              {{ isSeries() ? '(seriál)' : '(film)' }}
+            </span>
+          </div>
+
+          <div class="meta-line">
+            @if (isSeries() && tvDetail()?.first_air_date) {
+              <span>{{ tvDetail()!.first_air_date.slice(0, 4) }}</span>
+            } @else if (!isSeries() && movieDetail()?.release_date) {
+              <span>{{ movieDetail()!.release_date.slice(0, 4) }}</span>
+            }
+
+            @if (isSeries() && tvDetail()?.number_of_seasons) {
+              <span class="dot">•</span>
+              <span>{{ tvDetail()!.number_of_seasons }} sérií</span>
+            }
+
+            @if (isSeries() && tvDetail()?.vote_average) {
+              <span class="dot">•</span>
+              <span class="rating">{{ tvDetail()!.vote_average | number:'1.1-1' }} / 10</span>
+            } @else if (!isSeries() && movieDetail()?.vote_average) {
+              <span class="dot">•</span>
+              <span class="rating">{{ movieDetail()!.vote_average | number:'1.1-1' }} / 10</span>
+            }
+          </div>
+
+          <dl class="credits-list">
+            @if (isSeries() && tvDetail()?.created_by?.length) {
+              <div class="credit-row">
+                <dt>Tvorcovia:</dt>
+                <dd>
+                  @for (creator of tvDetail()!.created_by!; track creator.id; let last = $last) {
+                    <span class="accent-link">{{ creator.name }}</span>@if (!last) {, }
+                  }
+                </dd>
+              </div>
+            }
+
+            <div class="credit-row">
+              <dt>{{ isSeries() ? 'Réžia / Dohľad:' : 'Réžia:' }}</dt>
+              <dd>
+                @if (Director(); as dir) {
+                  <span class="accent-link">{{ dir.name }}</span>
+                } @else {
+                  <span class="muted">Neuvedené</span>
+                }
+              </dd>
+            </div>
+
+            <div class="credit-row">
+              <dt>Hrajú:</dt>
+              <dd>
+                @for (actor of topCast().slice(0, 8); track actor.id; let last = $last) {
+                  <span class="accent-link">{{ actor.name }}</span>@if (!last) {, }
+                } @empty {
+                  <span class="muted">Neuvedené</span>
+                }
+              </dd>
+            </div>
+          </dl>
+
+          @if (isSeries() ? tvDetail()?.overview : movieDetail()?.overview) {
+            <p class="overview">
+              {{ isSeries() ? tvDetail()?.overview : movieDetail()?.overview }}
+            </p>
+          }
+
+          <div class="actions-bar">
+            <button mat-stroked-button type="button">
+              <mat-icon>rate_review</mat-icon>
+              Recenzia
+            </button>
+            <button mat-stroked-button type="button">
+              <mat-icon>bookmark_add</mat-icon>
+              Chcem vidieť
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="csfd-section">
+      <h2 class="section-title">Hlavné obsadenie</h2>
+      @if (topCast().length) {
+        <div class="cast-grid">
+          @for (actor of topCast(); track actor.id) {
+            <div class="cast-item">
+              <span class="cast-name">{{ actor.name }}</span>
+              <span class="cast-role">{{ actor.character }}</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="muted">Obsadenie nie je k dispozícii.</p>
+      }
+    </mat-card>
+  </section>
 }
