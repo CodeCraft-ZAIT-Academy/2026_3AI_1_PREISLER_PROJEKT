@@ -76,12 +76,37 @@ export interface TmdbPersonDetail extends TmdbPerson {
     place_of_birth: string | null;
 }
 
-export interface ActorCardData {
+export interface TmdbPersonMovieCredit {
     id: number;
-    name: string;
-    profile_path: string | null;
+    title: string;
     character?: string;
-    known_for_department?: string;
+    poster_path: string | null;
+    release_date?: string;
+    vote_average?: number;
+}
+
+export interface TmdbPersonMovieCreditsResponse {
+    id: number;
+    cast: TmdbPersonMovieCredit[];
+}
+
+export type TmdbMediaType = 'movie' | 'series';
+
+export interface TmdbPersonCombinedCredit {
+    id: number;
+    media_type: TmdbMediaType;
+    title?: string;
+    name?: string;
+    character?: string;
+    poster_path: string | null;
+    release_date?: string;
+    first_air_date?: string;
+    vote_average?: number;
+}
+
+export interface TmdbPersonCombinedCreditsResponse {
+    id: number;
+    cast: TmdbPersonCombinedCredit[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -242,6 +267,28 @@ export class TmdbService {
             { headers: this.headers, params }
         );
     }
+
+    getPersonMovieCredits(id: number, language = 'en-US'): Observable<TmdbPersonMovieCreditsResponse> {
+        const params = new HttpParams().set('language', language);
+
+        return this.http.get<TmdbPersonMovieCreditsResponse>(
+            `${this.baseUrl}/person/${id}/movie_credits`,
+            { headers: this.headers, params }
+        );
+    }
+
+    getPersonCombinedCredits(
+        id: number,
+        language = 'en-US'
+    ): Observable<TmdbPersonCombinedCreditsResponse> {
+        const params = new HttpParams().set('language', language);
+
+        return this.http.get<TmdbPersonCombinedCreditsResponse>(
+            `${this.baseUrl}/person/${id}/combined_credits`,
+            { headers: this.headers, params }
+        );
+    }
+
     searchPeople(
         query: string,
         language = 'en-US',

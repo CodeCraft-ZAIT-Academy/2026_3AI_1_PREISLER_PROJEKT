@@ -1,53 +1,78 @@
 <section class="actor-detail-page">
-  <a routerLink="/actors" class="back-link">← Späť na hercov</a>
+    <a routerLink="/actors" class="back-link">← Späť na hercov</a>
 
-  @if (loading()) {
+    @if (loading()) {
     <div class="state-card">Načítavam detail herca...</div>
-  } @else if (error(); as err) {
+    } @else if (error(); as err) {
     <div class="state-card error">{{ err }}</div>
-  } @else if (person(); as p) {
+    } @else if (person(); as p) {
     <div class="detail-card">
-      <div class="photo-col">
-        @if (p.profile_path) {
-          <img
-            class="actor-photo"
-            [src]="'https://image.tmdb.org/t/p/w342' + p.profile_path"
-            [alt]="p.name"
-          />
-        } @else {
-          <div class="actor-photo placeholder">Bez fotky</div>
-        }
-      </div>
-
-      <div class="info-col">
-        <div class="header-row">
-          <h1>{{ p.name }}</h1>
-          @if (p.known_for_department) {
-            <span class="badge">{{ p.known_for_department }}</span>
-          }
+        <div class="photo-col">
+            @if (p.profile_path) {
+            <img class="actor-photo" [src]="'https://image.tmdb.org/t/p/w342' + p.profile_path" [alt]="p.name" />
+            } @else {
+            <div class="actor-photo placeholder">Bez fotky</div>
+            }
         </div>
 
-        <div class="meta-list">
-          @if (p.birthday) {
-            <div class="meta-item">
-              <span class="meta-label">Narodený/á</span>
-              <span class="meta-value">{{ p.birthday }}</span>
+        <div class="info-col">
+            <div class="header-row">
+                <h1>{{ p.name }}</h1>
+                @if (p.known_for_department) {
+                <span class="badge">{{ p.known_for_department }}</span>
+                }
             </div>
-          }
-          @if (p.place_of_birth) {
-            <div class="meta-item">
-              <span class="meta-label">Miesto</span>
-              <span class="meta-value">{{ p.place_of_birth }}</span>
-            </div>
-          }
-        </div>
 
-        <div class="bio-section">
-          <h2>Životopis</h2>
-          <p>{{ p.biography || 'Životopis nie je k dispozícii.' }}</p>
+            <div class="meta-list">
+                @if (p.birthday) {
+                <div class="meta-item">
+                    <span class="meta-label">Narodený/á</span>
+                    <span class="meta-value">{{ p.birthday }}</span>
+                </div>
+                }
+                @if (p.place_of_birth) {
+                <div class="meta-item">
+                    <span class="meta-label">Miesto</span>
+                    <span class="meta-value">{{ p.place_of_birth }}</span>
+                </div>
+                }
+            </div>
+
+            <div class="bio-section">
+                <h2>Životopis</h2>
+                <p>{{ p.biography || 'Životopis nie je k dispozícii.' }}</p>
+            </div>
         </div>
-      </div>
     </div>
-  }
-</section>
+    @if (credits().length) {
+    <section class="filmography-section">
+        <h2>Filmy a seriály</h2>
 
+        <div class="movies-grid">
+            @for (item of credits(); track item.mediaType + '-' + item.id) {
+            <a class="movie-card" [routerLink]="item.route">
+                @if (item.posterPath) {
+                <img [src]="'https://image.tmdb.org/t/p/w185' + item.posterPath" [alt]="item.title" />
+                } @else {
+                <div class="movie-poster-placeholder">Bez plagátu</div>
+                }
+
+                <div class="movie-info">
+                    <span class="media-tag">
+                        {{ item.mediaType === 'series' ? 'Seriál' : 'Film' }}
+                    </span>
+                    <span class="movie-title">{{ item.title }}</span>
+                    @if (item.character) {
+                    <span class="movie-character">{{ item.character }}</span>
+                    }
+                    @if (item.date) {
+                    <span class="movie-year">{{ item.date.slice(0, 4) }}</span>
+                    }
+                </div>
+            </a>
+            }
+        </div>
+    </section>
+    }
+    }
+</section>
