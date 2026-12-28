@@ -6,6 +6,7 @@ import { Movie } from './catalog/components/movie/movie';
 import { Karts } from './catalog/components/karts - movie/karts';
 import { Series } from './catalog/components/series/series';
 import { ActorsPage } from './actors/components/actors-page/actors-page';
+import { ActorDetail } from './actors/components/actordetail/actordetail';
 import { NotFound } from './shared/components/not-found/not-found';
 
 export const routes: Routes = [
@@ -19,6 +20,7 @@ export const routes: Routes = [
   { path: 'series', component: Series, title: 'Series' },
   { path: 'series/:id', component: Karts, title: 'Series - Detail' },
   { path: 'actors', component: ActorsPage, title: 'Herci' },
+  { path: 'actors/:id', component: ActorDetail, title: 'Herci - Detail' },
   { path: '**', component: NotFound, title: 'Stránka sa nenašla' }
   //cez guard riesit watchlist a vlastne aj pridavanei clankov
 ];

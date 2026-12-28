@@ -76,6 +76,14 @@ export interface TmdbPersonDetail extends TmdbPerson {
     place_of_birth: string | null;
 }
 
+export interface ActorCardData {
+    id: number;
+    name: string;
+    profile_path: string | null;
+    character?: string;
+    known_for_department?: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class TmdbService {
     private readonly http = inject(HttpClient);

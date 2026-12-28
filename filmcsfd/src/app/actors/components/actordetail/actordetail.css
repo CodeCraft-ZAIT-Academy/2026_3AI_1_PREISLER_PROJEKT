@@ -1,0 +1,133 @@
+.actor-detail-page {
+  max-width: 1000px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  color: #162b4d;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+
+.back-link:hover {
+  color: #d99b00;
+}
+
+.detail-card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(20, 40, 75, 0.08);
+  border: 1px solid #e6eaf0;
+}
+
+.actor-photo {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  background: #eef1f5;
+}
+
+.actor-photo.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-row h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  color: #14284b;
+}
+
+.badge {
+  background: #14284b;
+  color: #f5b921;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding: 12px 16px;
+  background: #f5f7fa;
+  border-radius: 8px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.meta-value {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.bio-section h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #14284b;
+}
+
+.bio-section p {
+  margin: 0;
+  line-height: 1.65;
+  color: #334155;
+  white-space: pre-line;
+}
+
+.state-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  color: #334155;
+  box-shadow: 0 4px 16px rgba(20, 40, 75, 0.06);
+}
+
+.state-card.error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}

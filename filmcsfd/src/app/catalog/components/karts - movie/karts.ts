@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, signal, computed } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal, computed, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -9,6 +9,14 @@ import { distinctUntilChanged, map } from 'rxjs';
 import { TmdbCreditsResponse, TmdbService } from '../../../services/tmdb';
 import { TmdbMovie, TmdbTvShowDetail } from '../../../services/tmdb';
 import { forkJoin } from 'rxjs';
+
+export interface ActorCardData {
+  id: number;
+  name: string;
+  profile_path: string | null;
+  character?: string;
+  known_for_department?: string;
+}
 
 @Component({
   selector: 'app-karts',
@@ -22,6 +30,12 @@ export class Karts implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   readonly tvDetail = signal<TmdbTvShowDetail | null>(null);
   readonly movieDetail = signal<TmdbMovie | null>(null);
+  readonly actor = input.required<ActorCardData>();
+
+  readonly photoUrl = computed(() => {
+    const path = this.actor().profile_path;
+    return path ? `https://image.tmdb.org/t/p/w185${path}` : null;
+  });
 
 
   readonly topCast = computed(() => this.credits()?.cast.slice(0, 12) ?? []);
