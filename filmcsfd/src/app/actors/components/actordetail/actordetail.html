@@ -1,3 +1,4 @@
+<p class = "asdasdasd"  ></p>
 <section class="actor-detail-page">
     <a routerLink="/actors" class="back-link">← Späť na hercov</a>
 
@@ -46,10 +47,24 @@
     </div>
     @if (credits().length) {
     <section class="filmography-section">
-        <h2>Filmy a seriály</h2>
+        <div class="filmography-header">
+            <h2>Filmy a seriály</h2>
+
+            <div class="filter-tabs">
+                <button type="button" [class.active]="mediaFilter() === 'all'" (click)="mediaFilter.set('all')">
+                    Všetko
+                </button>
+                <button type="button" [class.active]="mediaFilter() === 'movie'" (click)="mediaFilter.set('movie')">
+                    Filmy
+                </button>
+                <button type="button" [class.active]="mediaFilter() === 'series'" (click)="mediaFilter.set('series')">
+                    Seriály
+                </button>
+            </div>
+        </div>
 
         <div class="movies-grid">
-            @for (item of credits(); track item.mediaType + '-' + item.id) {
+            @for (item of filteredCredits(); track item.mediaType + '-' + item.id) {
             <a class="movie-card" [routerLink]="item.route">
                 @if (item.posterPath) {
                 <img [src]="'https://image.tmdb.org/t/p/w185' + item.posterPath" [alt]="item.title" />

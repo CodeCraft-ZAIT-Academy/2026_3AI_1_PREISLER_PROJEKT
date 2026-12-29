@@ -1,12 +1,14 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { TmdbPersonDetail, TmdbService, TmdbMediaType } from '../../../services/tmdb';
+import {TmdbPersonDetail,TmdbService} from '../../../services/tmdb';
+
+export type ActorFilterType = 'all' | 'movie' | 'series';
 
 export interface ActorCreditItem {
   id: number;
-  mediaType: TmdbMediaType;
+  mediaType: 'movie' | 'series';
   title: string;
   character?: string;
   posterPath: string | null;
@@ -15,10 +17,10 @@ export interface ActorCreditItem {
 }
 
 @Component({
-  imports: [RouterLink],
   selector: 'app-actordetail',
-  styleUrl: './actordetail.css',
+  imports: [RouterLink],
   templateUrl: './actordetail.html',
+  styleUrl: './actordetail.css',
 })
 export class ActorDetail implements OnInit {
   private readonly route = inject(ActivatedRoute);
@@ -27,8 +29,16 @@ export class ActorDetail implements OnInit {
 
   readonly person = signal<TmdbPersonDetail | null>(null);
   readonly credits = signal<ActorCreditItem[]>([]);
+  readonly mediaFilter = signal<ActorFilterType>('all');
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
+
+  readonly filteredCredits = computed(() => {
+    const filter = this.mediaFilter();
+    const list = this.credits();
+    if (filter === 'all') return list;
+    return list.filter((item) => item.mediaType === filter);
+  });
 
   ngOnInit(): void {
     this.route.paramMap
@@ -53,17 +63,23 @@ export class ActorDetail implements OnInit {
               this.person.set(detail);
 
               const items: ActorCreditItem[] = (combined.cast ?? [])
-                .filter((c) => c.media_type === 'movie' || c.media_type === 'series')
+                .filter((c) => {
+                  const t = String(c.media_type);
+                  return t === 'movie' || t === 'tv' || t === 'series';
+                })
                 .map((c) => {
-                  const isTv = c.media_type === 'series';
+                  const t = String(c.media_type);
+                  const isSeries = t === 'tv' || t === 'series';
+                  const mediaType: 'movie' | 'series' = isSeries ? 'series' : 'movie';
+
                   return {
                     id: c.id,
-                    mediaType: c.media_type,
-                    title: (isTv ? c.name : c.title) ?? 'Bez názvu',
+                    mediaType,
+                    title: (isSeries ? c.name : c.title) ?? 'Bez názvu',
                     character: c.character,
                     posterPath: c.poster_path,
-                    date: (isTv ? c.first_air_date : c.release_date) ?? '',
-                    route: [isTv ? '/series' : '/movie', c.id] as ['/movie' | '/series', number],
+                    date: (isSeries ? c.first_air_date : c.release_date) ?? '',
+                    route: [isSeries ? '/series' : '/movie', c.id] as ['/movie' | '/series', number],
                   };
                 })
                 .sort((a, b) => b.date.localeCompare(a.date))
