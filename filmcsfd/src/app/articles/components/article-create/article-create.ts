@@ -4,10 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { ArticleStoreService } from '../../article-store.service';
+import { QuillEditorComponent } from 'ngx-quill';
 
 @Component({
   selector: 'app-article-create',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, QuillEditorComponent],
   templateUrl: './article-create.html',
   styleUrl: './article-create.css',
 })
@@ -82,4 +83,18 @@ export class ArticleCreate {
       this.router.navigate(['/articles']);
     }
   }
+
+  editorModules = {
+    toolbar: [
+      ['bold', 'italic', 'underline', 'strike'],        
+      [{ header: [1, 2, 3, false] }],                 
+      [{ list: 'ordered' }, { list: 'bullet' }],      
+      [{ align: [] }],                                 
+      [{ color: [] }, { background: [] }],              
+      ['link'],                                         
+      ['clean']                                         
+    ]
+  };
+
+  
 }
