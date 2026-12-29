@@ -29,9 +29,10 @@
     </div>
 
     <label>
-      <span>Cesta k obrázku</span>
-      <input type="text" name="pictures" [ngModel]="pictures()" (ngModelChange)="pictures.set($event)" />
-    </label>
+      <span>Vybrať obrázok z počítača</span>
+      <input type="file" accept="image/*" (change)="onImageSelected($event)" name="pictures" [ngModel]="pictures()"
+        (ngModelChange)="pictures.set($event)" />
+    </label>>
 
     <label>
       <div class="editor-field">

@@ -101,5 +101,19 @@ export class ArticleCreate {
     quill.format('bold', false);
   }
 
+  onImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        this.pictures.set(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
 
 }
