@@ -8,7 +8,7 @@
       <span class="detail-theme">{{ item.theme }}</span>
       <h1>{{ item.title }}</h1>
       <p class="detail-meta">Autor: {{ item.author }} · Čas čítania: {{ item.time }} min</p>
-      <p class="detail-obsah">{{ item.obsah }}</p>
+      <div class="detail-obsah" [innerHTML]="item.obsah"></div>
     </div>
   </article>
   @if (!confirmDelete()) {

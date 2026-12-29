@@ -59,6 +59,8 @@ export class ArticleCreate {
   onSubmit(): void {
     const cleanTitle = this.title().trim();
     if (!cleanTitle) return;
+    const rawHtml = this.obsah();
+    const plainText = rawHtml.replace(/<[^>]*>/g, '').trim();
 
     const payload = {
       title: cleanTitle,
@@ -68,7 +70,7 @@ export class ArticleCreate {
       pictures:
         this.pictures().trim() ||
         'img/porad_booklet_25f4d5c72c010377982a05c267eb989c-960.jpg',
-      obsah: this.obsah().trim() || 'Error ID10T',
+      obsah: plainText ? rawHtml : 'Error ID10T',
     };
 
     const existing = this.editingArticle();
@@ -86,15 +88,18 @@ export class ArticleCreate {
 
   editorModules = {
     toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],        
-      [{ header: [1, 2, 3, false] }],                 
-      [{ list: 'ordered' }, { list: 'bullet' }],      
-      [{ align: [] }],                                 
-      [{ color: [] }, { background: [] }],              
-      ['link'],                                         
-      ['clean']                                         
+      ['bold', 'italic', 'underline', 'strike'],
+      [{ header: [1, 2, 3, false] }],
+      [{ list: 'ordered' }, { list: 'bullet' }],
+      [{ align: [] }],
+      [{ color: [] }, { background: [] }],
+      ['link'],
+      ['clean']
     ]
   };
+  onEditorCreated(quill: any): void {
+    quill.format('bold', false);
+  }
 
-  
+
 }

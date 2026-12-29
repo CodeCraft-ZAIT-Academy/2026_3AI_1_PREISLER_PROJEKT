@@ -6,71 +6,40 @@
 
     <label>
       <span>Názov článku *</span>
-      <input
-        type="text"
-        name="title"
-        required
-        placeholder="Napr. Duna 2 - recenzie a dojmy"
-        [ngModel]="title()"
-        (ngModelChange)="title.set($event)"
-      />
+      <input type="text" name="title" required placeholder="Napr. Duna 2 - recenzie a dojmy" [ngModel]="title()"
+        (ngModelChange)="title.set($event)" />
     </label>
 
     <label>
       <span>Téma / kategória</span>
-      <input
-        type="text"
-        name="theme"
-        placeholder="Napr. Sci-Fi / Filmy"
-        [ngModel]="theme()"
-        (ngModelChange)="theme.set($event)"
-      />
+      <input type="text" name="theme" placeholder="Napr. Sci-Fi / Filmy" [ngModel]="theme()"
+        (ngModelChange)="theme.set($event)" />
     </label>
 
     <div class="row-2">
       <label>
         <span>Autor</span>
-        <input
-          type="text"
-          name="author"
-          [ngModel]="author()"
-          (ngModelChange)="author.set($event)"
-        />
+        <input type="text" name="author" [ngModel]="author()" (ngModelChange)="author.set($event)" />
       </label>
 
       <label>
         <span>Čas čítania (min)</span>
-        <input
-          type="number"
-          name="time"
-          min="1"
-          max="120"
-          [ngModel]="time()"
-          (ngModelChange)="time.set($event)"
-        />
+        <input type="number" name="time" min="1" max="120" [ngModel]="time()" (ngModelChange)="time.set($event)" />
       </label>
     </div>
 
     <label>
       <span>Cesta k obrázku</span>
-      <input
-        type="text"
-        name="pictures"
-        [ngModel]="pictures()"
-        (ngModelChange)="pictures.set($event)"
-      />
+      <input type="text" name="pictures" [ngModel]="pictures()" (ngModelChange)="pictures.set($event)" />
     </label>
 
     <label>
-      <span>Obsah clanku</span>
-      <textarea class="obsahik" 
-        required
-        name="obsah"
-        rows="5"
-        placeholder="Napis nieco bo nazaplatim"
-        [ngModel]="obsah()"
-        (ngModelChange)="obsah.set($event)"
-      ></textarea>
+      <div class="editor-field">
+        <span>Obsah článku</span>
+        <quill-editor class="obsahik" name="obsah" format="html" [modules]="editorModules"
+          placeholder="Napíš niečo, bo nezaplatím" [ngModel]="obsah()"
+          (ngModelChange)="obsah.set($event)"></quill-editor>
+      </div>
     </label>
 
     <div class="actions">
