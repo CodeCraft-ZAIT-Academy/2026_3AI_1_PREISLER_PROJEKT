@@ -7,9 +7,10 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { Articles } from '../../articles';
 import { ArticleStoreService } from '../../article-store.service';
 import { FormsModule } from '@angular/forms';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [RouterLink, MatToolbarModule, MatIconModule, MatButtonModule, MatBadgeModule,FormsModule],
+  imports: [RouterLink, MatToolbarModule, MatIconModule, MatButtonModule, MatBadgeModule,FormsModule,DatePipe],
   selector: 'app-article-home',
   styleUrl: './article-home.css',
   templateUrl: './article-home.html',
@@ -62,7 +63,7 @@ export class ArticleHome {
       title: edited.title.trim(),
       author: edited.author.trim(),
       theme: edited.theme.trim(),
-      time: Number(edited.time) || 1,
+      date: String(edited.date),
     });
 
     this.editingArticleId.set(null);

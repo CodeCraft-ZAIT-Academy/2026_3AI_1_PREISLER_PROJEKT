@@ -5,10 +5,11 @@ import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { ArticleStoreService } from '../../article-store.service';
 import { QuillEditorComponent } from 'ngx-quill';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-article-create',
-  imports: [FormsModule, RouterLink, QuillEditorComponent],
+  imports: [FormsModule, RouterLink, QuillEditorComponent, DatePipe],
   templateUrl: './article-create.html',
   styleUrl: './article-create.css',
 })
@@ -38,7 +39,7 @@ export class ArticleCreate {
   title = signal('');
   author = signal('Redakcia Klapka');
   theme = signal('Filmy');
-  time = signal<number>(3);
+  date = signal<string>('2026-12-31');
   pictures = signal('img/porad_booklet_25f4d5c72c010377982a05c267eb989c-960.jpg');
   obsah = signal('');
 
@@ -49,7 +50,7 @@ export class ArticleCreate {
         this.title.set(existing.title);
         this.author.set(existing.author);
         this.theme.set(existing.theme);
-        this.time.set(existing.time);
+        this.date.set(existing.date);
         this.pictures.set(existing.pictures);
         this.obsah.set(existing.obsah);
       }
@@ -61,12 +62,15 @@ export class ArticleCreate {
     if (!cleanTitle) return;
     const rawHtml = this.obsah();
     const plainText = rawHtml.replace(/<[^>]*>/g, '').trim();
+    const rawDate = String(this.date() ?? '').trim();
+    const isIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate);
+    const normalizedDate = isIsoDate ? rawDate : new Date().toISOString().slice(0, 10);
 
     const payload = {
       title: cleanTitle,
       author: this.author().trim() || 'Redakcia Klapka',
       theme: this.theme().trim() || 'Filmy',
-      time: Number(this.time()) > 0 ? Number(this.time()) : 1,
+      date: normalizedDate,
       pictures:
         this.pictures().trim() ||
         'img/porad_booklet_25f4d5c72c010377982a05c267eb989c-960.jpg',

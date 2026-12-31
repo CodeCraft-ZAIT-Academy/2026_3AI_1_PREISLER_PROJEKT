@@ -23,8 +23,8 @@
       </label>
 
       <label>
-        <span>Čas čítania (min)</span>
-        <input type="number" name="time" min="1" max="120" [ngModel]="time()" (ngModelChange)="time.set($event)" />
+        <span>Dátum publikacie</span>
+        <input placeholder="pis vo formate yyyy-mm-dd" type="text" name="date" [ngModel]="date()" (ngModelChange)="date.set($event)" />
       </label>
     </div>
 

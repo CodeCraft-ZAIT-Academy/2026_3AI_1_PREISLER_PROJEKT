@@ -5,10 +5,11 @@ import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { Articles } from '../../articles'; 
 import { ArticleStoreService } from '../../article-store.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-article-detail',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, DatePipe],
   templateUrl: './article-detail.html',
   styleUrl: './article-detail.css',
 })
@@ -52,7 +53,7 @@ private readonly router = inject(Router);
       title: edited.title.trim(),
       author: edited.author.trim(),
       theme: edited.theme.trim(),
-      time: Number(edited.time) || 1,
+      date: String(edited.date),
     });
 
     this.isEditing.set(false);

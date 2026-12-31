@@ -9,7 +9,7 @@ const DEFAULT_ARTICLES: Articles[] = [
     pictures: 'img/porad_booklet_25f4d5c72c010377982a05c267eb989c-960.jpg',
     title: 'Duna jedna je prvá',
     author: 'Redakcia Klapka',
-    time: 4,
+    date: '2007-12-12',
     theme: 'Sci-Fi / Filmy',
     obsah: 'Toto je fajny clanok a je naozaj neviem co tu pisat niesom redaktor ale programator',
   },

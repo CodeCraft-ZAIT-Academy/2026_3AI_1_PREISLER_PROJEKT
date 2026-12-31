@@ -3,7 +3,7 @@ export interface Articles {
     pictures: string;
     title: string;
     author: string;
-    time: number;
+    date: string;
     theme: string;
     obsah:string;
 }
