@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "nick": "MagicGames",
+      "email": "jankpreisler@gmail.com",
+      "password": "Slovakia",
+      "role": "admin",
+      "genres": "",
+      "bio": "",
+      "id": "5exZxFNvNmE"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

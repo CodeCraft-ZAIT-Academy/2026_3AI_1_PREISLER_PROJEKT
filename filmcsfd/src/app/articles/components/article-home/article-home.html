@@ -23,9 +23,11 @@
           · {{ article.date | date:'dd.MM.yyyy' }}
           }</p>
       </div>
+      @if (auth.canManageArticles()) {
       <a class="edit-btn" routerLink="/articles-create" [queryParams]="{ editId: article.id }">
         Upraviť
       </a>
+      }
     </a>
     } @empty {
     <p class="empty-state">Žiadne články sa nenašli.</p>

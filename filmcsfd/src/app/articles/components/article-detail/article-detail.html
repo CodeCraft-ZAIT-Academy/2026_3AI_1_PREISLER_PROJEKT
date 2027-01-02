@@ -13,6 +13,7 @@
       <div class="detail-obsah" [innerHTML]="item.obsah"></div>
     </div>
   </article>
+  @if (auth.canManageArticles()) {
   @if (!confirmDelete()) {
   <button type="button" class="delete-btn" (click)="askDelete()">
     Odstrániť
@@ -27,6 +28,7 @@
       Zrušiť
     </button>
   </div>
+  }
   }
   } @else {
   <div class="not-found">

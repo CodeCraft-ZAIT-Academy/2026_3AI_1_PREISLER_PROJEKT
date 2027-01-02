@@ -9,7 +9,7 @@ import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-article-create',
-  imports: [FormsModule, RouterLink, QuillEditorComponent, DatePipe],
+  imports: [FormsModule, RouterLink, QuillEditorComponent],
   templateUrl: './article-create.html',
   styleUrl: './article-create.css',
 })

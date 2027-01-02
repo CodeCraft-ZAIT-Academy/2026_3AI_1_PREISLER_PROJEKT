@@ -1,0 +1,72 @@
+<form (ngSubmit)="onSubmit()" class="auth-form">
+      <label>
+        <span>{{ mode() === 'login' ? 'Nick alebo e-mail' : 'Nick' }}</span>
+        <input
+          name="nick"
+          required
+          [ngModel]="nick()"
+          (ngModelChange)="nick.set($event)"
+        />
+      </label>
+
+      @if (mode() === 'register' || mode() === 'profile') {
+        <label>
+          <span>E-mail</span>
+          <input
+            type="email"
+            name="email"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+          />
+        </label>
+      }
+
+      @if (mode() === 'login' || mode() === 'register') {
+        <label>
+          <span>Heslo</span>
+          <input
+            type="password"
+            name="password"
+            required
+            minlength="4"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+          />
+        </label>
+      }
+
+      @if (mode() === 'register' || mode() === 'profile') {
+        <label>
+          <span>Obľúbené žánre</span>
+          <input
+            name="genres"
+            placeholder="napr. Sci-Fi, Dráma"
+            [ngModel]="genres()"
+            (ngModelChange)="genres.set($event)"
+          />
+        </label>
+
+        <label>
+          <span>Bio</span>
+          <textarea
+            name="bio"
+            rows="3"
+            placeholder="Niečo o tebe..."
+            [ngModel]="bio()"
+            (ngModelChange)="bio.set($event)"
+          ></textarea>
+        </label>
+      }
+
+      @if (errorMessage()) {
+        <p class="error">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="submitting()">
+        @switch (mode()) {
+          @case ('login') { Prihlásiť sa }
+          @case ('register') { Registrovať sa }
+          @case ('profile') { Uložiť profil }
+        }
+      </button>
+    </form>

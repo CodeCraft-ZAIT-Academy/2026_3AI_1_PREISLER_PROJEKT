@@ -1,0 +1,91 @@
+@if (user(); as currentUser) {
+      <section class="profile-page">
+        <header class="profile-header">
+          <div>
+            <h1>{{ currentUser.nick }}</h1>
+            <p>Rola: {{ currentUser.role }}</p>
+            @if (currentUser.email) {
+              <p>E-mail: {{ currentUser.email }}</p>
+            }
+            @if (currentUser.genres) {
+              <p>Žánre: {{ currentUser.genres }}</p>
+            }
+            @if (currentUser.bio) {
+              <p>{{ currentUser.bio }}</p>
+            }
+          </div>
+          <button type="button" (click)="logout()">Odhlásiť sa</button>
+        </header>
+
+        <nav class="profile-tabs">
+          <button type="button" (click)="activeTab.set('watchlist')">
+            Watchlist ({{ watchlist().length }})
+          </button>
+          <button type="button" (click)="activeTab.set('ratings')">
+            Hodnotenia ({{ ratings().length }})
+          </button>
+          <button type="button" (click)="activeTab.set('reviews')">
+            Moje recenzie ({{ reviews().length }})
+          </button>
+        </nav>
+
+        @switch (activeTab()) {
+          @case ('watchlist') {
+            <ul class="list">
+              @for (item of watchlist(); track item.movieId) {
+                <li>
+                  <span>{{ item.title }}</span>
+                  <button type="button" (click)="removeWatchlist(item.movieId)">Odstrániť</button>
+                </li>
+              } @empty {
+                <li>Zatiaľ nemáš žiadne filmy vo watchliste.</li>
+              }
+            </ul>
+          }
+          @case ('ratings') {
+            <ul class="list">
+              @for (item of ratings(); track item.movieId) {
+                <li>
+                  <span>{{ item.title }}</span>
+                  <strong>{{ item.score }}/10</strong>
+                </li>
+              } @empty {
+                <li>Zatiaľ si neohodnotil žiadny film.</li>
+              }
+            </ul>
+          }
+          @case ('reviews') {
+            <ul class="list">
+              @for (item of reviews(); track item.id) {
+                <li>
+                  <strong>{{ item.title }}</strong>
+                  <p>{{ item.text }}</p>
+                  <button type="button" (click)="removeReview(item.id)">Zmazať</button>
+                </li>
+              } @empty {
+                <li>Zatiaľ nemáš žiadne recenzie.</li>
+              }
+            </ul>
+          }
+        }
+
+        <section class="profile-edit">
+          <h2>Upraviť profil</h2>
+          <app-profile-form
+            [mode]="'profile'"
+            [initialValue]="currentUser"
+            [errorMessage]="error()"
+            [submitting]="saving()"
+            (submitted)="saveProfile($event)"
+          />
+          @if (savedMessage()) {
+            <p class="success">{{ savedMessage() }}</p>
+          }
+        </section>
+      </section>
+    } @else {
+      <section class="profile-empty">
+        <p>Nie si prihlásený.</p>
+        <a routerLink="/auth">Prejsť na prihlásenie</a>
+      </section>
+    }

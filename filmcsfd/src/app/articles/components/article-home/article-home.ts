@@ -8,6 +8,7 @@ import { Articles } from '../../articles';
 import { ArticleStoreService } from '../../article-store.service';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   imports: [RouterLink, MatToolbarModule, MatIconModule, MatButtonModule, MatBadgeModule,FormsModule,DatePipe],
@@ -20,6 +21,7 @@ export class ArticleHome {
   private readonly store = inject(ArticleStoreService);
   articles = this.store.articles;
   latestArticles = computed(() => this.store.articles().slice(0, 3));
+  readonly auth = inject(AuthService);
 
   editingArticleId = signal<number | null>(null);
   draft = signal<Articles | null>(null)

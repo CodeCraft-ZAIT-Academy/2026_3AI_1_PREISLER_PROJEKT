@@ -33,10 +33,16 @@
 
   <span class="spacer"></span>
 
+  @if (auth.currentUser(); as user) {
+  <a mat-button class="watchlist-btn" routerLink="/profile" routerLinkActive="active-link">
+    <span>{{ user.nick }}</span>
+  </a>
+  } @else {
   <a mat-button class="watchlist-btn" routerLink="/login" routerLinkActive="active-link">
     <mat-icon>account_circle</mat-icon>
     <span>Prihlasenie</span>
   </a>
+  }
 </mat-toolbar>
 
 <main class="main-content">

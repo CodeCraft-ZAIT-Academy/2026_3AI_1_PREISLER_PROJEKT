@@ -1,0 +1,14 @@
+<section class="auth-page">
+
+      <div class="tabs">
+        <button type="button" (click)="setMode('login')">Prihlásenie</button>
+        <button type="button" (click)="setMode('register')">Registrácia</button>
+      </div>
+
+      <app-profile-form
+        [mode]="mode()"
+        [errorMessage]="error()"
+        [submitting]="loading()"
+        (submitted)="handleAuth($event)"
+      />
+    </section>
