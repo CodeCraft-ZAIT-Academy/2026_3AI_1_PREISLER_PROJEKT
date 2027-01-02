@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import {TmdbPersonDetail,TmdbService} from '../../../services/tmdb';
+import { DatePipe } from '@angular/common';
 
 export type ActorFilterType = 'all' | 'movie' | 'series';
 
@@ -18,7 +19,7 @@ export interface ActorCreditItem {
 
 @Component({
   selector: 'app-actordetail',
-  imports: [RouterLink],
+  imports: [RouterLink,DatePipe],
   templateUrl: './actordetail.html',
   styleUrl: './actordetail.css',
 })

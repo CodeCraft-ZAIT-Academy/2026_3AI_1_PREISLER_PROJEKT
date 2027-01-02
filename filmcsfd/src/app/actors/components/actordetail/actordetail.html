@@ -28,7 +28,7 @@
                 @if (p.birthday) {
                 <div class="meta-item">
                     <span class="meta-label">Narodený/á</span>
-                    <span class="meta-value">{{ p.birthday }}</span>
+                    <span class="meta-value">{{ p.birthday | date:'dd.MM.yyyy' }}</span>
                 </div>
                 }
                 @if (p.place_of_birth) {

@@ -9,6 +9,7 @@ import { distinctUntilChanged, map } from 'rxjs';
 import { TmdbCreditsResponse, TmdbService } from '../../../services/tmdb';
 import { TmdbMovie, TmdbTvShowDetail } from '../../../services/tmdb';
 import { forkJoin } from 'rxjs';
+import { RuntimepipePipe } from '../../../pipes/runtimepipe-pipe';
 
 export interface ActorCardData {
   id: number;
@@ -20,7 +21,7 @@ export interface ActorCardData {
 
 @Component({
   selector: 'app-karts',
-  imports: [DecimalPipe, RouterLink, MatButtonModule, MatIconModule, MatCardModule,],
+  imports: [DecimalPipe, RouterLink, MatButtonModule, MatIconModule, MatCardModule, RuntimepipePipe],
   templateUrl: './karts.html',
   styleUrl: './karts.css',
 })

@@ -6,6 +6,7 @@ export interface TmdbMovie {
     id: number;
     title: string;
     overview: string;
+    runtime: number;
     poster_path: string | null;
     release_date: string;
     vote_average: number;
